@@ -1,0 +1,410 @@
+/* Bot Mode inherits bb's active theme tokens; it does not define a palette of its own. */
+
+[data-bot-mode-rail] {
+  display: flex;
+  height: 100%;
+  width: 100%;
+  min-height: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 0;
+  color: var(--sidebar-foreground);
+  /* Let bb's own recessed rail surface show through so the strip, top row and
+     footer read as one continuous bar, exactly like the native sidebar rail. */
+  background: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* bb centers the rail's Settings button in the shared footer row. That row is
+   as tall as the sidebar's status card, which leaves a large gap below the
+   button. Bottom-align the footer so Settings sits at the bottom of the rail. */
+[data-testid="sidebar-navigation-rail"] ~ div.col-start-1.row-start-2 {
+  align-items: flex-end;
+}
+
+[data-bot-mode-rail] .strip-item {
+  position: relative;
+  display: flex;
+  width: 52px;
+  flex-direction: column;
+  align-items: center;
+  border: 0;
+  background: transparent;
+  padding: 2px 0;
+  color: inherit;
+  cursor: pointer;
+  border-radius: 10px;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+[data-bot-mode-rail] .strip-item:hover .strip-icon {
+  background: var(--state-hover);
+}
+
+[data-bot-mode-rail] .strip-item[data-active="true"] .strip-icon {
+  background: var(--sidebar-accent);
+}
+
+[data-bot-mode-rail] .strip-icon {
+  position: relative;
+  display: flex;
+  height: 34px;
+  width: 34px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  transition: background-color 150ms ease;
+}
+
+
+[data-bot-mode-rail] .strip-active-bar {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  height: 24px;
+  width: 3px;
+  border-radius: 999px;
+  background: var(--primary);
+  transform: translateY(-50%);
+}
+
+[data-bot-mode-rail] .strip-home {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin-bottom: 8px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+  transition: background-color 150ms ease, transform 150ms ease;
+}
+
+[data-bot-mode-rail] .strip-home:hover {
+  background: var(--state-hover);
+}
+
+[data-bot-mode-rail] .strip-home:active {
+  transform: scale(0.96);
+}
+
+[data-bot-mode-rail] .strip-badge {
+  position: absolute;
+  top: -4px;
+  right: -5px;
+  display: flex;
+  min-width: 16px;
+  height: 16px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: var(--primary);
+  padding: 0 4px;
+  font-size: 10px;
+  line-height: 1;
+  font-weight: 600;
+  color: var(--primary-foreground);
+  box-shadow: 0 0 0 2px var(--sidebar);
+}
+
+[data-bot-mode-rail] .strip-item:focus-visible,
+[data-bot-mode-rail] .strip-home:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--sidebar-ring);
+}
+
+/* The panel replaces the thread list: no double scroll inside bb's sidebar. */
+:has(> [data-bot-mode-panel]) {
+  min-height: 0;
+}
+:has(> [data-bot-mode-panel]) {
+  overflow: hidden;
+}
+
+[data-bot-mode-panel] {
+  display: flex;
+  height: 100%;
+  min-height: 0;
+  flex-direction: column;
+  color: var(--sidebar-foreground);
+  background: var(--sidebar);
+}
+
+[data-bot-mode-panel][hidden] {
+  display: none;
+}
+
+[data-bot-mode-panel] .panel-header {
+  display: flex;
+  height: 48px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 8px 0 16px;
+}
+
+[data-bot-mode-panel] .panel-title {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+[data-bot-mode-panel] .panel-icon-button {
+  display: inline-flex;
+  height: 36px;
+  width: 36px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+[data-bot-mode-panel] .panel-icon-button:hover {
+  background: var(--state-hover);
+}
+
+[data-bot-mode-panel] .panel-icon-button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--sidebar-ring);
+}
+
+[data-bot-mode-panel] .scroll-fade-b {
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 24px), transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 24px), transparent 100%);
+}
+
+[data-bot-mode-panel] .bot-row,
+[data-bot-mode-root] .bot-row {
+  color: inherit;
+}
+
+[data-bot-mode-panel] .channel-row:focus-visible,
+[data-bot-mode-panel] .bot-row-button:focus-visible,
+[data-bot-mode-panel] .search-input:focus-visible,
+[data-bot-mode-root] .search-input:focus-visible,
+[data-openbot-page] .search-input:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--sidebar-ring);
+}
+
+/* Search input look */
+[data-bot-mode-panel] .search-input,
+[data-bot-mode-root] .search-input {
+  display: flex;
+  height: 36px;
+  width: 100%;
+  align-items: center;
+  gap: 8px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--background);
+  padding: 0 10px 0 32px;
+  color: var(--foreground);
+  font-size: 14px;
+}
+
+[data-bot-mode-panel] .search-input::placeholder,
+[data-bot-mode-root] .search-input::placeholder {
+  color: var(--muted-foreground);
+}
+
+/* BotOrb states (drawn on or around the orb, never in its drawing). */
+.bot-orb {
+  position: relative;
+  background: transparent;
+}
+
+.bot-orb[data-state="waiting"]::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border-radius: 999px;
+  border-style: solid;
+  border-width: 1.5px 2.5px 2.5px 1.5px;
+  border-color: color-mix(in oklch, var(--bot-orb-color), var(--foreground) 30%);
+  pointer-events: none;
+}
+
+@keyframes bot-orb-breathe {
+  50% {
+    transform: scale(0.966);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bot-orb[data-variant="live"] {
+    animation: bot-orb-breathe 5.5s ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Pages */
+[data-openbot-page] {
+  min-height: 100%;
+  overflow-y: auto;
+  color: var(--foreground);
+  background: var(--background);
+}
+
+[data-openbot-page] .page-shell {
+  margin: 0 auto;
+  width: 100%;
+  max-width: 56rem;
+  padding: 24px;
+}
+
+[data-openbot-page] .page-title {
+  font-size: 24px;
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+[data-openbot-page] .page-subtitle {
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--muted-foreground);
+}
+
+[data-openbot-page] .openbot-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--card-foreground);
+}
+
+[data-openbot-page] .openbot-input,
+[data-openbot-page] .openbot-textarea {
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid var(--input);
+  background: var(--background);
+  padding: 8px 10px;
+  font-size: 14px;
+  color: var(--foreground);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+[data-openbot-page] .openbot-textarea {
+  min-height: 84px;
+  resize: vertical;
+}
+
+[data-openbot-page] .openbot-input:focus-visible,
+[data-openbot-page] .openbot-textarea:focus-visible {
+  outline: none;
+  border-color: var(--ring);
+  box-shadow: 0 0 0 2px var(--sidebar-ring);
+}
+
+[data-openbot-page] .openbot-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0 12px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, opacity 150ms ease;
+}
+
+[data-openbot-page] .openbot-button:focus-visible,
+[data-openbot-page] .page-icon-button:focus-visible,
+[data-bot-mode-panel] .page-icon-button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--sidebar-ring);
+}
+
+[data-openbot-page] .openbot-button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+[data-openbot-page] .openbot-button-primary {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+[data-openbot-page] .openbot-button-primary:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+[data-openbot-page] .openbot-button-secondary {
+  background: var(--secondary);
+  color: var(--secondary-foreground);
+}
+
+[data-openbot-page] .openbot-button-secondary:hover:not(:disabled) {
+  background: var(--muted);
+}
+
+[data-openbot-page] .openbot-button-ghost {
+  background: transparent;
+  color: inherit;
+}
+
+[data-openbot-page] .openbot-button-ghost:hover:not(:disabled) {
+  background: var(--state-hover);
+}
+
+[data-openbot-page] .openbot-button-danger {
+  background: transparent;
+  border-color: var(--border);
+  color: var(--destructive);
+}
+
+[data-openbot-page] .openbot-button-danger:hover:not(:disabled) {
+  background: color-mix(in oklch, var(--destructive) 10%, transparent);
+}
+
+[data-openbot-page] .page-icon-button,
+[data-bot-mode-panel] .page-icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+[data-openbot-page] .page-icon-button:hover,
+[data-bot-mode-panel] .page-icon-button:hover {
+  background: var(--state-hover);
+}
+
+[data-openbot-page] h2.section-label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.muted {
+  color: var(--muted-foreground);
+}
