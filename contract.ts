@@ -2,9 +2,6 @@ import { defineRpcContract } from "@get-bb/plugin-sdk";
 import { z } from "zod";
 import { newThreadRequestSchema } from "./lib/new-thread-request";
 
-/** Realtime channel published by every persisted mutation. */
-export const BOT_MODE_CHANGED_CHANNEL = "bot-mode-changed";
-
 export const MESSAGE_MAX_CHARS = 12000;
 
 const id = z.string().trim().min(1).max(160);

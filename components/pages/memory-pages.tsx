@@ -5,14 +5,14 @@ import {
   useRealtime,
 } from "@get-bb/plugin-sdk/app";
 import { toast } from "sonner";
-import {
-  BOT_MODE_CHANGED_CHANNEL,
-  type Bot,
-  type MemoryItem,
-  type MemoryProject,
-  type MemorySource,
-  type MemoryStatus,
+import type {
+  Bot,
+  MemoryItem,
+  MemoryProject,
+  MemorySource,
+  MemoryStatus,
 } from "../../contract";
+import { BOT_MODE_CHANGED_CHANNEL } from "../../lib/realtime";
 import { errorText, useBotModeRpc, useBotModeSnapshot, useOrderedBots } from "../../hooks/useBotModeData";
 import { IconBrain, IconPencil, IconPlus, IconRefresh, IconSearch } from "../icons";
 import {

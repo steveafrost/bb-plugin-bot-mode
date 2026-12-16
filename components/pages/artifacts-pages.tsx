@@ -1,16 +1,16 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { experimental_showErrorToast, useRealtime } from "@get-bb/plugin-sdk/app";
 import { toast } from "sonner";
-import {
-  BOT_MODE_CHANGED_CHANNEL,
-  type ArtifactComment,
-  type ArtifactDetail,
-  type ArtifactKind,
-  type ArtifactListView,
-  type ArtifactSummary,
-  type ArtifactVersionEntry,
-  type ArtifactWriteOutput,
+import type {
+  ArtifactComment,
+  ArtifactDetail,
+  ArtifactKind,
+  ArtifactListView,
+  ArtifactSummary,
+  ArtifactVersionEntry,
+  ArtifactWriteOutput,
 } from "../../contract";
+import { BOT_MODE_CHANGED_CHANNEL } from "../../lib/realtime";
 import { errorText, useBotModeRpc } from "../../hooks/useBotModeData";
 import { IconLayoutCollage, IconPencil, IconPlus, IconRefresh, IconSearch, IconTrash, IconX } from "../icons";
 import {

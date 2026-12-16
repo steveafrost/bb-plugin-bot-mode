@@ -6,6 +6,7 @@ import {
   type StandardSchemaV1InferOutput,
 } from "@get-bb/plugin-sdk/app";
 import type { AcpAgent, BotModeRpcContract, BotModeSnapshot, NeedsYouItem } from "../contract";
+import { BOT_MODE_CHANGED_CHANNEL } from "../lib/realtime";
 
 type Rpc = ReturnType<typeof useRpc<BotModeRpcContract>>;
 
@@ -87,8 +88,6 @@ export function resetBotModeDataForTests(): void {
   needsYouQuery.reset();
   acpAgentsQuery.reset();
 }
-
-import { BOT_MODE_CHANGED_CHANNEL } from "../contract";
 
 export function useBotModeSnapshot(): Loadable<BotModeSnapshot> {
   const rpc = useRpc<BotModeRpcContract>();
