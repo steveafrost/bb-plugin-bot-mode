@@ -1,6 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest";
 import {
-  BOT_MODE_CHANGED_CHANNEL,
   DEFAULT_BOT_MODE_SETTINGS,
   DEFAULT_PROACTIVITY,
   type Bot,
@@ -9,6 +8,7 @@ import {
   type PromptPreview,
   type ThreadBinding,
 } from "../contract";
+import { BOT_MODE_CHANGED_CHANNEL } from "../lib/realtime";
 import { ALL_BOT_TOOL_NAMES, BOT_MODE_TOOL_NAMES, CHIEF_TOOL_NAMES } from "../lib/bot-instructions";
 import { backend, disposeBackends, newThreadRequest } from "./fixture";
 

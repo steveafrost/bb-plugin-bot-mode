@@ -1,7 +1,6 @@
 import { randomUUID } from "node:crypto";
 import type { BbPluginApi, NewThreadRequest } from "@get-bb/plugin-sdk";
 import {
-  BOT_MODE_CHANGED_CHANNEL,
   MESSAGE_MAX_CHARS,
   type AcpAgent,
   type ActivityItem,
@@ -65,6 +64,7 @@ import {
   chiefLookSchema,
   chiefHeldBackItemSchema,
 } from "../contract";
+import { BOT_MODE_CHANGED_CHANNEL } from "./realtime";
 import {
   DEFAULT_CHIEF_INSTRUCTIONS,
   agentConfigurationFor,

@@ -7,12 +7,12 @@ import {
   useSdk,
 } from "@get-bb/plugin-sdk/app";
 import { toast } from "sonner";
-import {
-  BOT_MODE_CHANGED_CHANNEL,
-  type Bot,
-  type SkillItem,
-  type SkillStatus,
+import type {
+  Bot,
+  SkillItem,
+  SkillStatus,
 } from "../../contract";
+import { BOT_MODE_CHANGED_CHANNEL } from "../../lib/realtime";
 import { errorText, useBotModeRpc, useBotModeSnapshot, useOrderedBots } from "../../hooks/useBotModeData";
 import { IconPencil, IconPlus, IconRefresh, IconSearch } from "../icons";
 import {

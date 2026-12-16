@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useState } from "react";
 import { experimental_showErrorToast, useRealtime } from "@get-bb/plugin-sdk/app";
 import { toast } from "sonner";
-import { BOT_MODE_CHANGED_CHANNEL, type App } from "../../contract";
+import type { App } from "../../contract";
+import { BOT_MODE_CHANGED_CHANNEL } from "../../lib/realtime";
 import { errorText, useBotModeRpc } from "../../hooks/useBotModeData";
 import { IconPencil, IconPlus, IconPlug, IconRefresh, IconSearch, IconTrash } from "../icons";
 import {
